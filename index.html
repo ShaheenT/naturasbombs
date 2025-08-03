@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NaturaBombs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-pVnK7T6RO5daM+48H4NjHsmE6GHT5PyQa9b6ZKf0bS1fAlXpOd94d5f+EX7qz2H1iWpILP51wAPmE9Xsps/Jkg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link href="https://unpkg.com/@reactbits/backgrounds/css/iridescence.css" rel="stylesheet" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans&display=swap');
+
+      :root {
+        --primary-text: #4B3832;
+        --accent-color: #D9A066;
+        --background-cream: #FFF8F0;
+        --overlay-black: rgba(75, 56, 50, 0.5);
+        --button-bg: #D9A066;
+        --button-hover-bg: #B58040;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--background-cream);
+        font-family: 'Open Sans', sans-serif;
+        color: var(--primary-text);
+        min-height: 100vh;
+        overflow-y: hidden; /* Disable scroll initially */
+        margin: 0;
+      }
+
+      /* Splash */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: var(--background-cream);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem 1.5rem;
+        user-select: none;
+        box-shadow: inset 0 0 50px var(--overlay-black);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+        will-change: opacity, transform;
+      }
+
+      #splash.hide {
+        opacity: 0;
+        transform: translateY(-40px);
+        pointer-events: none;
+      }
+
+      #splash h1 {
+        font-family: 'Merriweather', serif;
+        font-weight: 700;
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        color: var(--accent-color);
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.05em;
+      }
+
+      #splash p.slogan {
+        font-style: italic;
+        font-size: clamp(1rem, 4vw, 1.5rem);
+        color: var(--primary-text);
+        max-width: 320px;
+        margin-bottom: 2rem;
+      }
+
+      #splash .scroll-arrow {
+        font-size: 2.5rem;
+        color: var(--primary-text);
+        animation: bounceArrow 2s infinite ease-in-out;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+      }
+      #splash .scroll-arrow.hidden {
+        opacity: 0;
+        animation-play-state: paused;
+      }
+
+      @keyframes bounceArrow {
+        0%, 100% {
+          transform: translateY(0);
+          opacity: 0.8;
+        }
+        50% {
+          transform: translateY(10px);
+          opacity: 1;
+        }
+      }
+
+      /* Hero Section */
+      header.relative {
+        position: relative;
+        overflow: hidden;
+        height: 75vh;
+        min-height: 500px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 1rem;
+        text-align: center;
+        background: url('./images/dates.png') center/cover no-repeat;
+      }
+
+      header.relative::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: var(--overlay-black);
+        z-index: 0;
+      }
+
+      header.relative > div.content {
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        padding: 0 1rem;
+      }
+
+      header h1 {
+        font-family: 'Merriweather', serif;
+        font-weight: 700;
+        font-size: clamp(2.5rem, 7vw, 4rem);
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+        letter-spacing: 0.05em;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      }
+
+      header p {
+        font-size: clamp(1rem, 4vw, 1.25rem);
+        color: var(--background-cream);
+        margin-bottom: 2.5rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      }
+
+      /* CTA Button with micro-interactions */
+      header a.cta-button {
+        display: inline-block;
+        background-color: var(--button-bg);
+        color: var(--background-cream);
+        font-weight: 600;
+        font-size: 1.125rem;
+        padding: 0.75rem 2.5rem;
+        border-radius: 9999px;
+        box-shadow: 0 8px 15px rgba(217, 160, 102, 0.4);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+        text-decoration: none;
+      }
+      header a.cta-button:hover,
+      header a.cta-button:focus {
+        background-color: var(--button-hover-bg);
+        box-shadow: 0 12px 20px rgba(181, 128, 64, 0.6);
+        transform: scale(1.05);
+      }
+      header a.cta-button:active {
+        transform: scale(0.98);
+      }
+
+      /* Flavours Section */
+      #flavours {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 4rem 1rem 6rem;
+      }
+      #flavours h2 {
+        font-family: 'Merriweather', serif;
+        font-weight: 700;
+        font-size: clamp(2rem, 6vw, 3rem);
+        text-align: center;
+        margin-bottom: 3rem;
+        color: var(--primary-text);
+      }
+
+      #flavours .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 768px) {
+        #flavours .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .card-hover {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        color: var(--primary-text);
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card-hover:hover,
+      .card-hover:focus-visible {
+        transform: scale(1.04);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        outline: none;
+      }
+
+      .card-hover img {
+        border-radius: 0.75rem;
+        margin-bottom: 1rem;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+
+      .card-hover h3 {
+        font-family: 'Merriweather', serif;
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--accent-color);
+      }
+
+      .card-hover p {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #4B3832CC;
+      }
+
+      /* Call to Action Section */
+      section.text-center.py-20.px-6 {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+        background: #FAF7F2;
+        color: var(--primary-text);
+        text-align: center;
+      }
+
+      section.text-center.py-20.px-6 h2 {
+        font-family: 'Merriweather', serif;
+        font-weight: 700;
+        font-size: clamp(1.75rem, 5vw, 2.75rem);
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      section.text-center.py-20.px-6 p {
+        font-size: 1.125rem;
+        margin-bottom: 2rem;
+        color: #6F5747;
+      }
+
+      section.text-center.py-20.px-6 a {
+        background-color: var(--button-bg);
+        color: var(--background-cream);
+        font-weight: 600;
+        padding: 1rem 3rem;
+        border-radius: 9999px;
+        box-shadow: 0 8px 15px rgba(217, 160, 102, 0.4);
+        text-decoration: none;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.125rem;
+      }
+
+      section.text-center.py-20.px-6 a:hover,
+      section.text-center.py-20.px-6 a:focus {
+        background-color: var(--button-hover-bg);
+        box-shadow: 0 12px 20px rgba(181, 128, 64, 0.6);
+        transform: scale(1.05);
+      }
+
+      section.text-center.py-20.px-6 a:active {
+        transform: scale(0.98);
+      }
+
+      section.text-center.py-20.px-6 a i {
+        margin-right: 0.75rem;
+        font-size: 1.5rem;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--primary-text);
+        color: var(--background-cream);
+        text-align: center;
+        padding: 1.5rem 1rem;
+        font-size: 0.875rem;
+        user-select: none;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      /* Order Modal */
+      #orderModal {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+
+      #orderModal.hidden {
+        display: none;
+      }
+
+      #orderModal > div {
+        background: white;
+        border-radius: 1rem;
+        padding: 2rem 1.5rem;
+        max-width: 360px;
+        width: 90%;
+        position: relative;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      #modalClose {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-size: 2rem;
+        color: #666;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      #modalClose:hover {
+        color: var(--accent-color);
+      }
+
+      #modalProductName {
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+        font-family: 'Merriweather', serif;
+        font-weight: 700;
+      }
+
+      #orderQty {
+        padding: 0.5rem;
+        font-size: 1rem;
+        width: 100%;
+        margin-bottom: 1.5rem;
+        border: 1px solid #ccc;
+        border-radius: 0.5rem;
+      }
+
+      #orderSubmit {
+        background-color: var(--button-bg);
+        color: var(--background-cream);
+        font-weight: 600;
+        width: 100%;
+        padding: 0.75rem 0;
+        border-radius: 9999px;
+        font-size: 1.125rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        box-shadow: 0 8px 15px rgba(217, 160, 102, 0.4);
+      }
+
+      #orderSubmit:hover,
+      #orderSubmit:focus {
+        background-color: var(--button-hover-bg);
+        transform: scale(1.05);
+      }
+
+      #orderSubmit:active {
+        transform: scale(0.98);
+      }
+       @keyframes gradientFlow {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientFlow 8s ease infinite;
+  }
+
+  .iridescent-text {
+    background: linear-gradient(270deg, #ffafbd, #ffc3a0, #fbd786, #c6ffdd, #fbc2eb);
+    background-size: 400% 400%;
+    background-clip: text;
+    color: transparent;
+    animation: gradientFlow 10s ease infinite;
+  }
+    </style>
+  </head>
+  <body class="scroll-smooth">
+    <!-- Splash Page -->
+    <div id="splash" class="bg-[#FFF8F0] text-center flex flex-col justify-center items-center fixed inset-0 z-50 p-6 shadow-inner transition-all duration-1000 ease-out">
+      <h1 class="text-5xl sm:text-6xl font-bold font-serif iridescent-text animate-gradient">
+        NaturaBombs
+      </h1>
+      <p class="slogan text-xl italic text-[#4B3832] mt-4 max-w-xs">
+        “From Nature’s Heart to Yours”
+      </p>
+      <div class="scroll-arrow text-4xl mt-12 text-[#4B3832] animate-bounce">
+        ⌄
+      </div>
+    </div>
+
+    <!-- Hero Section with Background Image -->
+    <header class="relative" role="main">
+      <div class="content" tabindex="-1">
+        <h1>NaturaBombs</h1>
+        <p>Premium Medjool Date Bombs — Nature’s sweetest nutrition packed with caramel-like indulgence.</p>
+        <a href="#flavours" class="cta-button">Explore Our Dates</a>
+      </div>
+    </header>
+
+    <!-- Flavours Section -->
+    <section id="flavours" aria-label="Signature NaturaBombs">
+      <h2>Our Signature NaturaBombs</h2>
+      <div class="grid">
+        <div class="card-hover" tabindex="0">
+          <img src="./images/cocoa.png" alt="Rose and Cardamom NaturaBomb" />
+          <h3>Cocoa Dates</h3>
+          <p>Delicate rose petals meet warm cardamom spice in a soft, juicy Medjool date.</p>
+        </div>
+        <div class="card-hover" tabindex="0">
+          <img src="./images/pestacio.png" alt="Orange and Pistachio NaturaBomb" />
+          <h3>Pistachio Dates</h3>
+          <p>Bright citrus zest, crushed pistachio, and the rich caramel flavor of dates.</p>
+        </div>
+        <div class="card-hover" tabindex="0">
+          <img src="./images/almond.png" alt="Saffron and Almond NaturaBomb" />
+          <h3>Almond Dates</h3>
+          <p>Golden saffron threads layered with roasted almonds and luscious Medjool dates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="text-center py-20 px-6" aria-label="Pre-Order Call to Action">
+      <h2>Pre-Order Now</h2>
+      <p>Only limited batches available weekly — reserve your box today!</p>
+      <a
+        href="https://wa.me/27826841966?text=Hi%20NaturaBombs!%20I'd%20like%20to%20place%20a%20pre-order."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Pre-Order NaturaBombs via WhatsApp"
+      >
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> Pre-Order via WhatsApp
+      </a>
+    </section>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+      <div>
+        <button id="modalClose" aria-label="Close order modal">&times;</button>
+        <h3 id="modalProductName"></h3>
+        <label for="orderQty" class="block mb-2 font-medium">Quantity:</label>
+        <input type="number" id="orderQty" value="1" min="1" />
+        <button id="orderSubmit">Order Now via WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 NaturaBombs · Crafted with ❤️ by ENTRPRNRIX</p>
+    </footer>
+
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const splash = document.getElementById('splash');
+        const scrollArrow = splash.querySelector('.scroll-arrow');
+
+        let splashDismissed = false;
+        let arrowTimeout;
+
+        function removeSplash() {
+          if (splashDismissed) return;
+          splashDismissed = true;
+          splash.classList.add('hide');
+          document.body.style.overflowY = 'auto';
+          setTimeout(() => {
+            splash.style.display = 'none';
+          }, 900);
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('wheel', onScroll);
+          window.removeEventListener('touchmove', onScroll);
+          clearTimeout(arrowTimeout);
+        }
+
+        function onScroll() {
+          if (window.scrollY > 10) {
+            removeSplash();
+          }
+        }
+
+        function toggleArrowVisibility() {
+          scrollArrow.classList.remove('hidden');
+          clearTimeout(arrowTimeout);
+          arrowTimeout = setTimeout(() => {
+            scrollArrow.classList.add('hidden');
+          }, 3000);
+        }
+
+        window.addEventListener('scroll', onScroll);
+        window.addEventListener('wheel', onScroll);
+        window.addEventListener('touchmove', onScroll);
+
+        toggleArrowVisibility();
+        setTimeout(removeSplash, 8000);
+      });
+
+      // Order Modal Logic
+      const orderModal = document.getElementById('orderModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalProductName = document.getElementById('modalProductName');
+      const orderQty = document.getElementById('orderQty');
+      const orderSubmit = document.getElementById('orderSubmit');
+
+      document.querySelectorAll('.card-hover').forEach(card => {
+        card.addEventListener('click', () => {
+          const productName = card.querySelector('h3').innerText;
+          modalProductName.innerText = productName;
+          orderQty.value = 1;
+          orderModal.classList.remove('hidden');
+          orderQty.focus();
+        });
+      });
+
+      modalClose.addEventListener('click', () => {
+        orderModal.classList.add('hidden');
+      });
+
+      orderSubmit.addEventListener('click', () => {
+  const qty = orderQty.value;
+  if (qty < 1) {
+    alert('Please enter a valid quantity.');
+    orderQty.focus();
+    return;
+  }
+
+  const productName = modalProductName.innerText;
+
+  const message = encodeURIComponent(
+    `Hi Anita! I love your date bombs 😍 Can I order some?\n\nI'd like to order ${qty} NaturaBombs: ${productName}.`
+  );
+
+  const whatsappNumber = '27825608685'; // Shop WhatsApp number
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+  window.open(whatsappUrl, '_blank');
+  orderModal.classList.add('hidden');
+});
+
+
+      // Optional: Close modal on outside click
+      orderModal.addEventListener('click', e => {
+        if (e.target === orderModal) {
+          orderModal.classList.add('hidden');
+        }
+      });
+    </script>
+  </body>
+</html>
